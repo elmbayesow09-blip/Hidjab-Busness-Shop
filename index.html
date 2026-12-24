@@ -1,0 +1,887 @@
+
+"use client";
+
+import { useMemo, useState } from "react";
+import {
+  Search,
+  ShoppingBag,
+  Menu,
+  X,
+  Heart,
+  ArrowRight,
+  MessageCircle,
+  Instagram,
+  Truck,
+  ShieldCheck,
+  Headphones,
+  Plus,
+  Minus,
+  Trash2,
+  Check,
+  Sparkles,
+} from "lucide-react";
+
+type Category = "Tous" | "Hijabs" | "Abayas" | "Khimars" | "Ensembles";
+
+interface Product {
+  id: number;
+  name: string;
+  category: Exclude<Category, "Tous">;
+  price: number;
+  oldPrice?: number;
+  image: string;
+  description: string;
+  badge?: string;
+}
+
+const WHATSAPP_NUMBER = "221770000000"; // Remplacer par le numéro officiel.
+
+const products: Product[] = [
+  {
+    id: 1,
+    name: "Abaya Élégance",
+    category: "Abayas",
+    price: 25000,
+    oldPrice: 30000,
+    image:
+      "https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=700&q=85",
+    description: "Abaya longue, élégante et confortable.",
+    badge: "Promo",
+  },
+  {
+    id: 2,
+    name: "Hijab Premium",
+    category: "Hijabs",
+    price: 8000,
+    image:
+      "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=700&q=85",
+    description: "Voile doux et léger pour tous les jours.",
+    badge: "Populaire",
+  },
+  {
+    id: 3,
+    name: "Khimar Chic",
+    category: "Khimars",
+    price: 15000,
+    image:
+      "https://images.unsplash.com/photo-1590736969955-71cc94901144?w=700&q=85",
+    description: "Un style pudique et raffiné.",
+  },
+  {
+    id: 4,
+    name: "Ensemble Modest",
+    category: "Ensembles",
+    price: 30000,
+    image:
+      "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=700&q=85",
+    description: "Ensemble coordonné pour une allure élégante.",
+    badge: "Nouveau",
+  },
+  {
+    id: 5,
+    name: "Abaya Classique",
+    category: "Abayas",
+    price: 22000,
+    image:
+      "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=700&q=85",
+    description: "Une coupe intemporelle et confortable.",
+  },
+  {
+    id: 6,
+    name: "Hijab Douceur",
+    category: "Hijabs",
+    price: 6500,
+    image:
+      "https://images.unsplash.com/photo-1598554747436-c9293d6a588f?w=700&q=85",
+    description: "Un voile délicat et agréable à porter.",
+  },
+  {
+    id: 7,
+    name: "Khimar Premium",
+    category: "Khimars",
+    price: 18000,
+    image:
+      "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700&q=85",
+    description: "Une pièce raffinée pour votre garde-robe.",
+  },
+  {
+    id: 8,
+    name: "Ensemble Élégant",
+    category: "Ensembles",
+    price: 35000,
+    image:
+      "https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?w=700&q=85",
+    description: "Un ensemble harmonieux et moderne.",
+  },
+];
+
+const categories: Category[] = [
+  "Tous",
+  "Hijabs",
+  "Abayas",
+  "Khimars",
+  "Ensembles",
+];
+
+const formatPrice = (price: number) =>
+  new Intl.NumberFormat("fr-FR").format(price) + " FCFA";
+
+export default function HomePage() {
+  const [activeCategory, setActiveCategory] =
+    useState<Category>("Tous");
+
+  const [search, setSearch] = useState("");
+  const [cart, setCart] = useState<Product[]>([]);
+  const [favorites, setFavorites] = useState<number[]>([]);
+  const [cartOpen, setCartOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const filteredProducts = useMemo(() => {
+    return products.filter((product) => {
+      const matchesCategory =
+        activeCategory === "Tous" ||
+        product.category === activeCategory;
+
+      const matchesSearch =
+        product.name.toLowerCase().includes(search.toLowerCase()) ||
+        product.category.toLowerCase().includes(search.toLowerCase());
+
+      return matchesCategory && matchesSearch;
+    });
+  }, [activeCategory, search]);
+
+  const total = cart.reduce((sum, product) => sum + product.price, 0);
+
+  const addToCart = (product: Product) => {
+    setCart((previous) => [...previous, product]);
+    setCartOpen(true);
+  };
+
+  const removeFromCart = (index: number) => {
+    setCart((previous) =>
+      previous.filter((_, itemIndex) => itemIndex !== index)
+    );
+  };
+
+  const toggleFavorite = (id: number) => {
+    setFavorites((previous) =>
+      previous.includes(id)
+        ? previous.filter((item) => item !== id)
+        : [...previous, id]
+    );
+  };
+
+  const orderOnWhatsApp = () => {
+    const message = [
+      "Bonjour Hidjab Business Shop !",
+      "",
+      "Je souhaite commander :",
+      ...cart.map(
+        (product, index) =>
+          `${index + 1}. ${product.name} - ${formatPrice(product.price)}`
+      ),
+      "",
+      `Total : ${formatPrice(total)}`,
+      "",
+      "Merci de me confirmer la disponibilité et les frais de livraison.",
+    ].join("\n");
+
+    window.open(
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,
+      "_blank"
+    );
+  };
+
+  const scrollToProducts = () => {
+    document.getElementById("boutique")?.scrollIntoView({
+      behavior: "smooth",
+    });
+  };
+
+  return (
+    <main className="min-h-screen bg-[#FAF8F4] text-[#302820]">
+      {/* TOP BAR */}
+      <div className="bg-[#403328] px-4 py-2 text-center text-xs tracking-wide text-white sm:text-sm">
+        ✨ Bienvenue chez Hidjab Business Shop — L'élégance avec pudeur.
+      </div>
+
+      {/* HEADER */}
+      <header className="sticky top-0 z-40 border-b border-[#EDE5D9] bg-[#FAF8F4]/95 backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 md:px-8">
+          <a href="#" className="shrink-0">
+            <span className="block font-serif text-xl font-bold tracking-wide text-[#98754E] sm:text-2xl">
+              HIDJAB
+            </span>
+            <span className="block text-center text-[9px] tracking-[0.35em] text-[#6E6256]">
+              BUSINESS SHOP
+            </span>
+          </a>
+
+          <nav className="hidden items-center gap-8 text-sm md:flex">
+            <a href="#" className="transition hover:text-[#A17D52]">
+              Accueil
+            </a>
+            <a
+              href="#boutique"
+              className="transition hover:text-[#A17D52]"
+            >
+              Boutique
+            </a>
+            <a
+              href="#categories"
+              className="transition hover:text-[#A17D52]"
+            >
+              Collections
+            </a>
+            <a
+              href="#apropos"
+              className="transition hover:text-[#A17D52]"
+            >
+              À propos
+            </a>
+            <a
+              href="#contact"
+              className="transition hover:text-[#A17D52]"
+            >
+              Contact
+            </a>
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setCartOpen(true)}
+              aria-label="Ouvrir le panier"
+              className="relative rounded-full p-2 transition hover:bg-[#EFE7DC]"
+            >
+              <ShoppingBag size={22} />
+              {cart.length > 0 && (
+                <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#98754E] text-xs text-white">
+                  {cart.length}
+                </span>
+              )}
+            </button>
+
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label="Menu"
+              className="rounded-full p-2 hover:bg-[#EFE7DC] md:hidden"
+            >
+              {mobileMenuOpen ? <X /> : <Menu />}
+            </button>
+          </div>
+        </div>
+
+        {mobileMenuOpen && (
+          <nav className="border-t border-[#EDE5D9] bg-[#FAF8F4] px-6 py-5 md:hidden">
+            {[
+              ["Accueil", "#"],
+              ["Boutique", "#boutique"],
+              ["Collections", "#categories"],
+              ["À propos", "#apropos"],
+              ["Contact", "#contact"],
+            ].map(([label, href]) => (
+              <a
+                key={label}
+                href={href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="block border-b border-[#EDE5D9] py-3 text-sm"
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
+        )}
+      </header>
+
+      {/* HERO */}
+      <section className="relative overflow-hidden bg-[#EDE4D8]">
+        <div className="mx-auto grid max-w-7xl items-center md:min-h-[590px] md:grid-cols-2">
+          <div className="relative z-10 px-6 py-16 md:px-12 md:py-24">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#B99B78]/40 px-4 py-2 text-xs tracking-widest text-[#806444]">
+              <Sparkles size={14} />
+              COLLECTION MODEST FASHION
+            </div>
+
+            <h1 className="max-w-xl font-serif text-5xl leading-[1.15] text-[#49392D] sm:text-6xl lg:text-7xl">
+              L'élégance
+              <br />
+              avec <span className="italic text-[#A17D52]">pudeur.</span>
+            </h1>
+
+            <p className="mt-7 max-w-md text-sm leading-8 text-[#6D5C4D] sm:text-base">
+              Découvrez notre sélection de hijabs, abayas,
+              khimars et tenues islamiques. Sublimez votre
+              élégance tout en préservant votre pudeur.
+            </p>
+
+            <div className="mt-9 flex flex-wrap gap-3">
+              <button
+                onClick={scrollToProducts}
+                className="flex items-center gap-3 rounded-full bg-[#49392D] px-7 py-4 text-sm font-medium text-white transition hover:bg-[#806444]"
+              >
+                Découvrir la boutique
+                <ArrowRight size={17} />
+              </button>
+
+              <a
+                href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-2 rounded-full border border-[#8D755B] px-6 py-4 text-sm text-[#49392D] transition hover:bg-white"
+              >
+                <MessageCircle size={17} />
+                Nous contacter
+              </a>
+            </div>
+
+            <div className="mt-12 flex flex-wrap gap-8 text-xs text-[#806D59]">
+              <div>
+                <strong className="block font-serif text-2xl text-[#49392D]">
+                  100%
+                </strong>
+                Élégance
+              </div>
+              <div>
+                <strong className="block font-serif text-2xl text-[#49392D]">
+                  24/7
+                </strong>
+                Commandes en ligne
+              </div>
+              <div>
+                <strong className="block font-serif text-2xl text-[#49392D]">
+                  SN
+                </strong>
+                Livraison au Sénégal
+              </div>
+            </div>
+          </div>
+
+          <div className="relative h-[390px] md:h-[590px]">
+            <img
+              src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1200&q=90"
+              alt="Collection de mode élégante et pudique"
+              className="h-full w-full object-cover object-center"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#49392D]/20 to-transparent" />
+            <div className="absolute bottom-7 left-7 rounded-xl bg-[#FAF8F4]/90 px-5 py-4 backdrop-blur-sm">
+              <p className="font-serif text-lg text-[#49392D]">
+                La beauté de la pudeur
+              </p>
+              <p className="mt-1 text-xs text-[#806D59]">
+                Une collection pensée pour vous.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SERVICES */}
+      <section className="border-b border-[#EDE5D9] bg-white">
+        <div className="mx-auto grid max-w-7xl gap-6 px-6 py-8 sm:grid-cols-3">
+          <div className="flex items-center justify-center gap-3">
+            <Truck className="text-[#98754E]" size={26} />
+            <div>
+              <p className="text-sm font-semibold">Livraison au Sénégal</p>
+              <p className="text-xs text-[#8A7D70]">
+                Selon votre zone
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-center gap-3">
+            <ShieldCheck className="text-[#98754E]" size={26} />
+            <div>
+              <p className="text-sm font-semibold">Commande sécurisée</p>
+              <p className="text-xs text-[#8A7D70]">
+                Un service de confiance
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-center gap-3">
+            <Headphones className="text-[#98754E]" size={26} />
+            <div>
+              <p className="text-sm font-semibold">Service client</p>
+              <p className="text-xs text-[#8A7D70]">
+                À votre écoute
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CATEGORIES */}
+      <section id="categories" className="mx-auto max-w-7xl px-6 py-20">
+        <div className="mb-10 text-center">
+          <p className="text-xs font-semibold tracking-[0.3em] text-[#A17D52]">
+            NOS UNIVERS
+          </p>
+          <h2 className="mt-3 font-serif text-4xl text-[#49392D]">
+            Explorez nos collections
+          </h2>
+          <p className="mt-3 text-sm text-[#8A7D70]">
+            Trouvez les pièces qui reflètent votre élégance.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+          {[
+            {
+              name: "Hijabs",
+              image:
+                "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=600&q=85",
+            },
+            {
+              name: "Abayas",
+              image:
+                "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=600&q=85",
+            },
+            {
+              name: "Khimars",
+              image:
+                "https://images.unsplash.com/photo-1590736969955-71cc94901144?w=600&q=85",
+            },
+            {
+              name: "Ensembles",
+              image:
+                "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&q=85",
+            },
+          ].map((category) => (
+            <button
+              key={category.name}
+              onClick={() => {
+                setActiveCategory(category.name as Category);
+                scrollToProducts();
+              }}
+              className="group relative h-64 overflow-hidden rounded-2xl bg-[#EDE4D8] text-left sm:h-80"
+            >
+              <img
+                src={category.image}
+                alt={category.name}
+                className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/65 to-transparent" />
+              <div className="absolute bottom-6 left-5 text-white">
+                <p className="font-serif text-2xl">{category.name}</p>
+                <span className="mt-2 flex items-center gap-2 text-xs">
+                  Découvrir <ArrowRight size={14} />
+                </span>
+              </div>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* PRODUCTS */}
+      <section id="boutique" className="bg-[#F1ECE4] px-6 py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <p className="text-xs font-semibold tracking-[0.3em] text-[#A17D52]">
+                NOTRE SÉLECTION
+              </p>
+              <h2 className="mt-3 font-serif text-4xl text-[#49392D]">
+                Nos articles
+              </h2>
+              <p className="mt-3 text-sm text-[#8A7D70]">
+                Des pièces soigneusement sélectionnées pour vous.
+              </p>
+            </div>
+
+            <div className="flex w-full items-center gap-2 rounded-full border border-[#D8CABC] bg-white px-4 py-3 md:max-w-xs">
+              <Search size={18} className="text-[#98754E]" />
+              <input
+                type="search"
+                placeholder="Rechercher un article..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="w-full bg-transparent text-sm outline-none"
+              />
+            </div>
+          </div>
+
+          {/* FILTERS */}
+          <div className="my-9 flex flex-wrap gap-2">
+            {categories.map((category) => (
+              <button
+                key={category}
+                onClick={() => setActiveCategory(category)}
+                className={`rounded-full px-5 py-2.5 text-xs transition ${
+                  activeCategory === category
+                    ? "bg-[#49392D] text-white"
+                    : "border border-[#D8CABC] bg-white text-[#655648] hover:border-[#98754E]"
+                }`}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
+
+          {/* PRODUCT GRID */}
+          {filteredProducts.length > 0 ? (
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 lg:gap-6">
+              {filteredProducts.map((product) => (
+                <article
+                  key={product.id}
+                  className="group overflow-hidden rounded-2xl bg-white"
+                >
+                  <div className="relative aspect-[3/4] overflow-hidden bg-[#E9E0D5]">
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                    />
+
+                    {product.badge && (
+                      <span className="absolute left-3 top-3 rounded-full bg-[#49392D] px-3 py-1.5 text-[10px] text-white">
+                        {product.badge}
+                      </span>
+                    )}
+
+                    <button
+                      onClick={() => toggleFavorite(product.id)}
+                      aria-label="Ajouter aux favoris"
+                      className="absolute right-3 top-3 rounded-full bg-white/90 p-2"
+                    >
+                      <Heart
+                        size={17}
+                        fill={
+                          favorites.includes(product.id)
+                            ? "#A17D52"
+                            : "none"
+                        }
+                        className={
+                          favorites.includes(product.id)
+                            ? "text-[#A17D52]"
+                            : "text-[#49392D]"
+                        }
+                      />
+                    </button>
+
+                    <button
+                      onClick={() => addToCart(product)}
+                      className="absolute bottom-3 left-3 right-3 flex items-center justify-center gap-2 rounded-full bg-white/95 py-3 text-xs font-semibold text-[#49392D] transition hover:bg-[#49392D] hover:text-white"
+                    >
+                      <Plus size={15} />
+                      Ajouter au panier
+                    </button>
+                  </div>
+
+                  <div className="p-4">
+                    <p className="text-[10px] uppercase tracking-wider text-[#A17D52]">
+                      {product.category}
+                    </p>
+
+                    <h3 className="mt-1 font-serif text-lg text-[#49392D]">
+                      {product.name}
+                    </h3>
+
+                    <p className="mt-1 line-clamp-2 text-xs text-[#8A7D70]">
+                      {product.description}
+                    </p>
+
+                    <div className="mt-3 flex flex-wrap items-center gap-2">
+                      <span className="text-sm font-bold text-[#49392D]">
+                        {formatPrice(product.price)}
+                      </span>
+                      {product.oldPrice && (
+                        <span className="text-xs text-gray-400 line-through">
+                          {formatPrice(product.oldPrice)}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <div className="rounded-2xl bg-white px-5 py-16 text-center">
+              <Search className="mx-auto text-[#98754E]" size={32} />
+              <p className="mt-4 font-serif text-xl">
+                Aucun produit trouvé
+              </p>
+              <p className="mt-2 text-sm text-[#8A7D70]">
+                Essayez un autre nom ou une autre catégorie.
+              </p>
+              <button
+                onClick={() => {
+                  setSearch("");
+                  setActiveCategory("Tous");
+                }}
+                className="mt-5 text-sm font-semibold text-[#98754E]"
+              >
+                Réinitialiser la recherche
+              </button>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* ABOUT */}
+      <section id="apropos" className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-24 md:grid-cols-2">
+        <div className="overflow-hidden rounded-2xl">
+          <img
+            src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?w=1000&q=85"
+            alt="Mode féminine élégante"
+            className="h-[420px] w-full object-cover"
+          />
+        </div>
+
+        <div>
+          <p className="text-xs font-semibold tracking-[0.3em] text-[#A17D52]">
+            NOTRE HISTOIRE
+          </p>
+
+          <h2 className="mt-4 font-serif text-4xl leading-tight text-[#49392D]">
+            La pudeur est une élégance.
+          </h2>
+
+          <p className="mt-6 text-sm leading-8 text-[#78695A]">
+            Chez Hidjab Business Shop, nous croyons que la mode
+            et la pudeur peuvent parfaitement s'accorder.
+            Notre mission est de proposer aux femmes voilées
+            des vêtements élégants, confortables et adaptés
+            à leur quotidien.
+          </p>
+
+          <p className="mt-4 text-sm leading-8 text-[#78695A]">
+            Chaque pièce est choisie avec soin pour vous
+            permettre d'exprimer votre personnalité tout en
+            restant fidèle à vos valeurs.
+          </p>
+
+          <p className="mt-7 font-serif text-2xl italic text-[#98754E]">
+            Hidjab Business Shop
+          </p>
+          <p className="mt-1 text-xs tracking-widest text-[#806D59]">
+            L'ÉLÉGANCE AVEC PUDEUR.
+          </p>
+        </div>
+      </section>
+
+      {/* NEWSLETTER */}
+      <section className="bg-[#49392D] px-6 py-16 text-center text-white">
+        <Sparkles className="mx-auto text-[#D8B991]" size={28} />
+        <h2 className="mt-4 font-serif text-3xl">
+          Restez au courant de nos nouveautés
+        </h2>
+        <p className="mx-auto mt-3 max-w-lg text-sm leading-7 text-[#E0D5C8]">
+          Découvrez nos nouvelles collections, nos promotions
+          et nos dernières pièces.
+        </p>
+        <a
+          href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Bonjour, je souhaite recevoir les nouveautés de Hidjab Business Shop.")}`}
+          target="_blank"
+          rel="noreferrer"
+          className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#D6B58F] px-7 py-4 text-sm font-semibold text-[#49392D] transition hover:bg-white"
+        >
+          <MessageCircle size={18} />
+          Rejoindre sur WhatsApp
+        </a>
+      </section>
+
+      {/* FOOTER */}
+      <footer id="contact" className="bg-[#302820] px-6 pb-8 pt-14 text-white">
+        <div className="mx-auto grid max-w-7xl gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <h3 className="font-serif text-2xl text-[#D6B58F]">
+              HIDJAB
+            </h3>
+            <p className="mt-1 text-[10px] tracking-[0.3em] text-[#E0D5C8]">
+              BUSINESS SHOP
+            </p>
+            <p className="mt-5 max-w-xs text-sm leading-7 text-[#C5B8A9]">
+              La mode islamique au service de votre élégance.
+              Découvrez nos collections et commandez en toute simplicité.
+            </p>
+          </div>
+
+          <div>
+            <h4 className="font-semibold">Navigation</h4>
+            <div className="mt-5 flex flex-col gap-3 text-sm text-[#C5B8A9]">
+              <a href="#" className="hover:text-white">Accueil</a>
+              <a href="#boutique" className="hover:text-white">Boutique</a>
+              <a href="#categories" className="hover:text-white">Collections</a>
+              <a href="#apropos" className="hover:text-white">À propos</a>
+            </div>
+          </div>
+
+          <div>
+            <h4 className="font-semibold">Service client</h4>
+            <div className="mt-5 flex flex-col gap-3 text-sm text-[#C5B8A9]">
+              <a href="#contact" className="hover:text-white">Nous contacter</a>
+              <a href="/suivi" className="hover:text-white">Suivre ma commande</a>
+              <a href="/conditions" className="hover:text-white">Conditions de vente</a>
+              <a href="/confidentialite" className="hover:text-white">Confidentialité</a>
+            </div>
+          </div>
+
+          <div>
+            <h4 className="font-semibold">Nous contacter</h4>
+            <a
+              href={`https://wa.me/${WHATSAPP_NUMBER}`}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-5 flex items-center gap-2 text-sm text-[#C5B8A9] hover:text-white"
+            >
+              <MessageCircle size={18} />
+              WhatsApp
+            </a>
+            <div className="mt-5 flex gap-4">
+              <a
+                href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="WhatsApp"
+                className="rounded-full border border-[#78695A] p-3 hover:bg-[#49392D]"
+              >
+                <MessageCircle size={18} />
+              </a>
+              <a
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Instagram"
+                className="rounded-full border border-[#78695A] p-3 hover:bg-[#49392D]"
+              >
+                <Instagram size={18} />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="mx-auto mt-12 max-w-7xl border-t border-[#594A3D] pt-7 text-center text-xs text-[#AFA194]">
+          © {new Date().getFullYear()} Hidjab Business Shop.
+          Tous droits réservés.
+          <p className="mt-2 font-serif italic text-[#D6B58F]">
+            L'élégance avec pudeur.
+          </p>
+        </div>
+      </footer>
+
+      {/* CART DRAWER */}
+      {cartOpen && (
+        <div className="fixed inset-0 z-50 flex justify-end">
+          <button
+            onClick={() => setCartOpen(false)}
+            aria-label="Fermer le panier"
+            className="absolute inset-0 bg-black/50"
+          />
+
+          <aside className="relative flex h-full w-full max-w-md flex-col bg-[#FAF8F4] shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[#E6DDD1] p-6">
+              <div>
+                <h2 className="font-serif text-2xl">Mon panier</h2>
+                <p className="mt-1 text-xs text-[#8A7D70]">
+                  {cart.length} article(s)
+                </p>
+              </div>
+
+              <button
+                onClick={() => setCartOpen(false)}
+                aria-label="Fermer"
+                className="rounded-full p-2 hover:bg-[#EFE7DC]"
+              >
+                <X />
+              </button>
+            </div>
+
+            <div className="flex-1 space-y-4 overflow-y-auto p-6">
+              {cart.length === 0 ? (
+                <div className="py-16 text-center">
+                  <ShoppingBag
+                    size={40}
+                    className="mx-auto text-[#98754E]"
+                  />
+                  <p className="mt-5 font-serif text-xl">
+                    Votre panier est vide
+                  </p>
+                  <p className="mt-2 text-sm text-[#8A7D70]">
+                    Découvrez nos collections.
+                  </p>
+                  <button
+                    onClick={() => setCartOpen(false)}
+                    className="mt-6 rounded-full bg-[#49392D] px-6 py-3 text-sm text-white"
+                  >
+                    Continuer mes achats
+                  </button>
+                </div>
+              ) : (
+                cart.map((product, index) => (
+                  <div
+                    key={`${product.id}-${index}`}
+                    className="flex gap-4 border-b border-[#E6DDD1] pb-4"
+                  >
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                      className="h-24 w-20 rounded-lg object-cover"
+                    />
+
+                    <div className="flex-1">
+                      <h3 className="font-serif text-lg">
+                        {product.name}
+                      </h3>
+                      <p className="mt-2 text-sm font-semibold">
+                        {formatPrice(product.price)}
+                      </p>
+                      <button
+                        onClick={() => removeFromCart(index)}
+                        className="mt-3 flex items-center gap-1 text-xs text-red-700"
+                      >
+                        <Trash2 size={14} />
+                        Retirer
+                      </button>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+
+            {cart.length > 0 && (
+              <div className="border-t border-[#E6DDD1] p-6">
+                <div className="mb-5 flex justify-between">
+                  <span className="text-sm text-[#78695A]">
+                    Sous-total
+                  </span>
+                  <strong>{formatPrice(total)}</strong>
+                </div>
+
+                <p className="mb-4 text-xs text-[#8A7D70]">
+                  Les frais de livraison seront confirmés selon votre zone.
+                </p>
+
+                <button
+                  onClick={orderOnWhatsApp}
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-[#49392D] py-4 text-sm font-semibold text-white transition hover:bg-[#806444]"
+                >
+                  <MessageCircle size={18} />
+                  Commander sur WhatsApp
+                </button>
+
+                <button
+                  onClick={() => setCart([])}
+                  className="mt-4 w-full text-xs text-[#8A7D70] underline"
+                >
+                  Vider le panier
+                </button>
+              </div>
+            )}
+          </aside>
+        </div>
+      )}
+
+      {/* FLOATING WHATSAPP */}
+      <a
+        href={`https://wa.me/${WHATSAPP_NUMBER}`}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Contacter Hidjab Business Shop sur WhatsApp"
+        className="fixed bottom-6 right-5 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xl transition hover:scale-110"
+      >
+        <MessageCircle size={27} />
+      </a>
+    </main>
+  );
+}

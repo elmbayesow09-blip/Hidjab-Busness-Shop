@@ -1,0 +1,1186 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Découvrez la boutique Hidjab Business Shop : hijabs, voiles et accessoires. Livraison partout au Sénégal.">
+  <title>Boutique | Hidjab Business Shop</title>
+
+  <style>
+    :root {
+      --rose: #e889a9;
+      --rose-fonce: #c95780;
+      --rose-clair: #fff0f5;
+      --blanc: #ffffff;
+      --texte: #35242b;
+      --gris: #777;
+      --bordure: #f1d8e1;
+      --ombre: 0 8px 25px rgba(120, 50, 75, .09);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #fffafb;
+      color: var(--texte);
+      line-height: 1.6;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      background: var(--blanc);
+      padding: 15px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--bordure);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .logo {
+      color: var(--rose-fonce);
+      font-weight: 800;
+      font-size: 21px;
+    }
+
+    .logo small {
+      display: block;
+      font-size: 11px;
+      color: var(--gris);
+      font-weight: 400;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: var(--rose-fonce);
+    }
+
+    .cart-button {
+      border: 0;
+      border-radius: 30px;
+      background: var(--rose-fonce);
+      color: white;
+      padding: 11px 17px;
+      font-weight: bold;
+    }
+
+    .cart-count {
+      background: white;
+      color: var(--rose-fonce);
+      border-radius: 50%;
+      padding: 2px 7px;
+      margin-left: 5px;
+    }
+
+    .hero {
+      padding: 65px 7%;
+      text-align: center;
+      background:
+        linear-gradient(rgba(255, 240, 245, .88), rgba(255, 240, 245, .91)),
+        url("images/hero-hijab.jpg") center/cover;
+    }
+
+    .hero h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(32px, 5vw, 52px);
+      color: #9d4264;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: auto;
+      color: #674653;
+    }
+
+    .slogan {
+      color: var(--rose-fonce);
+      font-weight: bold;
+      margin-top: 12px;
+    }
+
+    .container {
+      width: min(1150px, 92%);
+      margin: 40px auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .section-title h2 {
+      font-family: Georgia, serif;
+      font-size: 30px;
+      color: #9d4264;
+    }
+
+    .section-title p {
+      color: var(--gris);
+      font-size: 14px;
+    }
+
+    .tools {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+
+    .tools input,
+    .tools select {
+      background: white;
+      border: 1px solid var(--bordure);
+      border-radius: 10px;
+      padding: 12px;
+      min-width: 180px;
+      flex: 1;
+      outline-color: var(--rose);
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+    }
+
+    .product {
+      background: white;
+      border: 1px solid var(--bordure);
+      border-radius: 17px;
+      overflow: hidden;
+      box-shadow: var(--ombre);
+      transition: transform .2s;
+    }
+
+    .product:hover {
+      transform: translateY(-4px);
+    }
+
+    .product-image {
+      position: relative;
+      background: var(--rose-clair);
+      height: 260px;
+      overflow: hidden;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-info {
+      padding: 17px;
+    }
+
+    .product-info h3 {
+      font-size: 19px;
+      margin-bottom: 5px;
+    }
+
+    .product-description {
+      font-size: 13px;
+      color: var(--gris);
+      min-height: 38px;
+    }
+
+    .price {
+      color: var(--rose-fonce);
+      font-size: 20px;
+      font-weight: 800;
+      margin: 12px 0;
+    }
+
+    .product-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn {
+      border: 0;
+      padding: 11px 10px;
+      border-radius: 9px;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    .btn-primary {
+      background: var(--rose-fonce);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #ad416a;
+    }
+
+    .btn-secondary {
+      background: var(--rose-clair);
+      color: #a34467;
+    }
+
+    .btn-secondary:hover {
+      background: #f9dce7;
+    }
+
+    .empty-products {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--gris);
+      padding: 30px;
+    }
+
+    /* Fenêtre des détails */
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(35, 15, 25, .65);
+      z-index: 50;
+      padding: 20px;
+      overflow-y: auto;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-content {
+      width: min(750px, 100%);
+      background: white;
+      border-radius: 17px;
+      padding: 22px;
+      position: relative;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .close {
+      position: absolute;
+      right: 15px;
+      top: 10px;
+      border: 0;
+      background: var(--rose-clair);
+      color: var(--rose-fonce);
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      font-size: 22px;
+      z-index: 2;
+    }
+
+    .detail-main {
+      width: 100%;
+      height: 330px;
+      object-fit: contain;
+      background: var(--rose-clair);
+      border-radius: 12px;
+      margin: 20px 0 10px;
+    }
+
+    .thumbnails {
+      display: flex;
+      gap: 9px;
+      overflow-x: auto;
+      margin-bottom: 18px;
+    }
+
+    .thumbnails img {
+      width: 75px;
+      height: 75px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .thumbnails img.active {
+      border-color: var(--rose-fonce);
+    }
+
+    .detail-video {
+      width: 100%;
+      max-height: 350px;
+      margin: 12px 0;
+      border-radius: 12px;
+      background: #000;
+    }
+
+    /* Panier */
+
+    .cart-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(35, 15, 25, .5);
+      z-index: 60;
+    }
+
+    .cart-overlay.open {
+      display: block;
+    }
+
+    .cart-panel {
+      position: fixed;
+      right: -460px;
+      top: 0;
+      width: min(430px, 100%);
+      height: 100%;
+      background: white;
+      z-index: 61;
+      transition: right .3s ease;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--ombre);
+    }
+
+    .cart-panel.open {
+      right: 0;
+    }
+
+    .cart-header {
+      padding: 20px;
+      background: var(--rose-clair);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cart-header h2 {
+      color: #9d4264;
+      font-family: Georgia, serif;
+    }
+
+    .cart-close {
+      border: 0;
+      background: none;
+      font-size: 25px;
+      color: var(--rose-fonce);
+    }
+
+    .cart-items {
+      padding: 15px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--bordure);
+    }
+
+    .cart-item img {
+      width: 75px;
+      height: 85px;
+      object-fit: cover;
+      border-radius: 9px;
+      background: var(--rose-clair);
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-info h4 {
+      font-size: 14px;
+    }
+
+    .cart-item-price {
+      color: var(--rose-fonce);
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .quantity {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 7px;
+    }
+
+    .quantity button {
+      border: 1px solid var(--bordure);
+      background: var(--rose-clair);
+      color: #9d4264;
+      width: 27px;
+      height: 27px;
+      border-radius: 6px;
+    }
+
+    .remove {
+      border: 0;
+      background: none;
+      color: #bb4565;
+      font-size: 12px;
+      margin-top: 5px;
+      text-decoration: underline;
+    }
+
+    .cart-bottom {
+      padding: 18px;
+      border-top: 1px solid var(--bordure);
+    }
+
+    .total-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 19px;
+      font-weight: bold;
+      margin-bottom: 14px;
+    }
+
+    .full-btn {
+      width: 100%;
+      padding: 14px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--rose-fonce);
+      color: white;
+      font-weight: bold;
+    }
+
+    .full-btn:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    /* Formulaire de commande */
+
+    .order-section {
+      background: white;
+      border: 1px solid var(--bordure);
+      box-shadow: var(--ombre);
+      border-radius: 17px;
+      padding: 25px;
+      margin-top: 45px;
+    }
+
+    .order-section h2 {
+      color: #9d4264;
+      font-family: Georgia, serif;
+      margin-bottom: 8px;
+    }
+
+    .order-section > p {
+      color: var(--gris);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1px solid var(--bordure);
+      border-radius: 9px;
+      padding: 12px;
+      outline-color: var(--rose);
+      background: #fff;
+    }
+
+    .field textarea {
+      min-height: 85px;
+      resize: vertical;
+    }
+
+    .payment-note {
+      background: var(--rose-clair);
+      padding: 12px;
+      border-radius: 9px;
+      color: #794459;
+      font-size: 13px;
+      margin: 15px 0;
+    }
+
+    .notice {
+      font-size: 12px;
+      color: var(--gris);
+      margin-top: 12px;
+    }
+
+    footer {
+      text-align: center;
+      background: var(--rose-clair);
+      padding: 28px 15px;
+      margin-top: 50px;
+      color: #794459;
+    }
+
+    footer strong {
+      color: var(--rose-fonce);
+    }
+
+    @media (max-width: 600px) {
+      header {
+        justify-content: center;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .hero {
+        padding: 45px 5%;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field.full {
+        grid-column: auto;
+      }
+
+      .product-image {
+        height: 230px;
+      }
+
+      .detail-main {
+        height: 250px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="index.html" class="logo">
+      HIDJAB BUSINESS SHOP
+      <small>L'élégance avec pudeur</small>
+    </a>
+
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="#catalogue">Produits</a>
+      <a href="#commande">Commander</a>
+      <button class="cart-button" onclick="openCart()">
+        Mon panier <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Notre Boutique</h1>
+    <p>
+      Découvrez notre sélection de voiles et d'accessoires.
+      Des articles choisis avec soin pour vous accompagner avec élégance.
+    </p>
+    <div class="slogan">L'élégance avec pudeur</div>
+  </section>
+
+  <main class="container" id="catalogue">
+
+    <div class="section-title">
+      <h2>Nos produits</h2>
+      <p>Choisissez vos articles et ajoutez-les à votre panier.</p>
+    </div>
+
+    <div class="tools">
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="Rechercher un produit..."
+        oninput="renderProducts()"
+      >
+
+      <select id="sortSelect" onchange="renderProducts()">
+        <option value="default">Trier les produits</option>
+        <option value="asc">Prix croissant</option>
+        <option value="desc">Prix décroissant</option>
+      </select>
+    </div>
+
+    <div class="products" id="productsList"></div>
+
+    <section class="order-section" id="commande">
+      <h2>Finaliser ma commande</h2>
+      <p>
+        Vérifiez votre panier, puis renseignez vos coordonnées
+        pour envoyer votre commande sur WhatsApp.
+      </p>
+
+      <form id="orderForm">
+        <div class="form-grid">
+
+          <div class="field">
+            <label for="customerName">Nom complet *</label>
+            <input id="customerName" type="text" required placeholder="Votre nom">
+          </div>
+
+          <div class="field">
+            <label for="customerPhone">Téléphone *</label>
+            <input id="customerPhone" type="tel" required placeholder="Votre numéro">
+          </div>
+
+          <div class="field">
+            <label for="customerCity">Ville / Commune *</label>
+            <input id="customerCity" type="text" required placeholder="Ex : Dakar, Pikine...">
+          </div>
+
+          <div class="field">
+            <label for="customerAddress">Adresse de livraison *</label>
+            <input id="customerAddress" type="text" required placeholder="Quartier, rue, repère...">
+          </div>
+
+          <div class="field full">
+            <label for="paymentMethod">Mode de paiement *</label>
+            <select id="paymentMethod" required>
+              <option value="">Choisir un mode de paiement</option>
+              <option value="Paiement à la livraison">Paiement à la livraison</option>
+              <option value="Wave">Wave</option>
+              <option value="Orange Money">Orange Money</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label for="customerNote">Informations complémentaires (facultatif)</label>
+            <textarea id="customerNote" placeholder="Précisions sur la livraison ou votre commande..."></textarea>
+          </div>
+
+        </div>
+
+        <div class="payment-note">
+          Pour Wave et Orange Money, les instructions de paiement
+          seront communiquées après confirmation de la commande.
+          Ce site ne réalise pas encore de paiement automatique.
+        </div>
+
+        <div class="total-line">
+          <span>Total des articles</span>
+          <span id="formTotal">0 FCFA</span>
+        </div>
+
+        <button class="full-btn" type="submit">
+          Envoyer ma commande sur WhatsApp
+        </button>
+
+        <p class="notice">
+          Votre commande sera transmise sous forme de message WhatsApp.
+          Elle devra être confirmée par la boutique.
+        </p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>HIDJAB BUSINESS SHOP</strong>
+    <p>L'élégance avec pudeur</p>
+    <p>Livraison partout au Sénégal</p>
+    <p>© <span id="year"></span> Hidjab Business Shop. Tous droits réservés.</p>
+  </footer>
+
+  <!-- Fenêtre des détails d'un produit -->
+
+  <div class="modal" id="productModal" onclick="closeModalOutside(event)">
+    <div class="modal-content">
+      <button class="close" onclick="closeProductModal()" aria-label="Fermer">×</button>
+      <div id="productDetails"></div>
+    </div>
+  </div>
+
+  <!-- Fond du panier -->
+
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+  <!-- Panier -->
+
+  <aside class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+      <h2>Mon panier</h2>
+      <button class="cart-close" onclick="closeCart()" aria-label="Fermer">×</button>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-bottom">
+      <div class="total-line">
+        <span>Total</span>
+        <span id="cartTotal">0 FCFA</span>
+      </div>
+
+      <button class="full-btn" id="checkoutButton" onclick="goToCheckout()">
+        Passer la commande
+      </button>
+    </div>
+  </aside>
+
+  <script>
+    // =========================================
+    // CONFIGURATION DE LA BOUTIQUE
+    // =========================================
+
+    // Remplace ce numéro par ton vrai numéro WhatsApp.
+    // Format : indicatif pays + numéro, sans le signe +.
+    const WHATSAPP_NUMBER = "221709071443";
+
+    const products = [
+      {
+        id: "body-collant",
+        name: "Body collant",
+        price: 2000,
+        description: "Un indispensable confortable et élégant.",
+        folder: "body-collant",
+        photos: 4,
+        video: true
+      },
+      {
+        id: "voile-asma",
+        name: "Voile Asma",
+        price: 2500,
+        description: "Un voile raffiné pour un style élégant.",
+        folder: "voile-asma",
+        photos: 4,
+        video: true
+      },
+      {
+        id: "voile-silk",
+        name: "Voile Silk",
+        price: 2500,
+        description: "Un voile doux pour compléter vos tenues.",
+        folder: "voile-silk",
+        photos: 4,
+        video: true
+      },
+      {
+        id: "voile-khadija",
+        name: "Voile Khadija",
+        price: 2500,
+        description: "Une touche de simplicité et d'élégance.",
+        folder: "voile-khadija",
+        photos: 4,
+        video: false
+      },
+      {
+        id: "voile-leopard",
+        name: "Voile Léopard",
+        price: 3000,
+        description: "Un style original qui affirme votre élégance.",
+        folder: "voile-leopard",
+        photos: 4,
+        video: true
+      }
+    ];
+
+    // =========================================
+    // IMAGES ET VIDÉOS
+    // =========================================
+
+    function getPhoto(product, number) {
+      return `images/produits/${product.folder}/photo-${number}.jpg`;
+    }
+
+    function getVideo(product) {
+      return `images/produits/${product.folder}/video-1.mp4`;
+    }
+
+    function formatPrice(price) {
+      return new Intl.NumberFormat("fr-FR").format(price) + " FCFA";
+    }
+
+    // =========================================
+    // AFFICHAGE DES PRODUITS
+    // =========================================
+
+    function renderProducts() {
+      const list = document.getElementById("productsList");
+      const search = document.getElementById("searchInput").value.toLowerCase().trim();
+      const sort = document.getElementById("sortSelect").value;
+
+      let filtered = products.filter(product =>
+        product.name.toLowerCase().includes(search) ||
+        product.description.toLowerCase().includes(search)
+      );
+
+      if (sort === "asc") {
+        filtered.sort((a, b) => a.price - b.price);
+      }
+
+      if (sort === "desc") {
+        filtered.sort((a, b) => b.price - a.price);
+      }
+
+      if (filtered.length === 0) {
+        list.innerHTML = '<p class="empty-products">Aucun produit trouvé.</p>';
+        return;
+      }
+
+      list.innerHTML = filtered.map(product => `
+        <article class="product">
+          <div class="product-image">
+            <img
+              src="${getPhoto(product, 1)}"
+              alt="${product.name}"
+              loading="lazy"
+              onerror="this.style.display='none'"
+            >
+          </div>
+
+          <div class="product-info">
+            <h3>${product.name}</h3>
+            <p class="product-description">${product.description}</p>
+            <div class="price">${formatPrice(product.price)}</div>
+
+            <div class="product-actions">
+              <button
+                class="btn btn-secondary"
+                onclick="showProduct('${product.id}')"
+              >
+                Voir détails
+              </button>
+
+              <button
+                class="btn btn-primary"
+                onclick="addToCart('${product.id}')"
+              >
+                Ajouter +
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // =========================================
+    // DÉTAILS DU PRODUIT ET GALERIE
+    // =========================================
+
+    function showProduct(id) {
+      const product = products.find(item => item.id === id);
+      if (!product) return;
+
+      const photos = Array.from(
+        { length: product.photos },
+        (_, index) => getPhoto(product, index + 1)
+      );
+
+      const details = document.getElementById("productDetails");
+
+      details.innerHTML = `
+        <h2>${product.name}</h2>
+        <p>${product.description}</p>
+
+        <img
+          class="detail-main"
+          id="mainProductImage"
+          src="${photos[0]}"
+          alt="${product.name}"
+        >
+
+        <div class="thumbnails">
+          ${photos.map((photo, index) => `
+            <img
+              src="${photo}"
+              alt="Photo ${index + 1} de ${product.name}"
+              class="${index === 0 ? "active" : ""}"
+              onclick="changeMainImage(this, '${photo}')"
+            >
+          `).join("")}
+        </div>
+
+        ${product.video ? `
+          <h3>Vidéo du produit</h3>
+          <video class="detail-video" controls preload="metadata">
+            <source src="${getVideo(product)}" type="video/mp4">
+            Votre navigateur ne peut pas lire cette vidéo.
+          </video>
+        ` : ""}
+
+        <h3 class="price">${formatPrice(product.price)}</h3>
+
+        <button
+          class="full-btn"
+          onclick="addToCart('${product.id}'); closeProductModal();"
+        >
+          Ajouter au panier
+        </button>
+      `;
+
+      document.getElementById("productModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function changeMainImage(thumbnail, source) {
+      document.getElementById("mainProductImage").src = source;
+
+      document.querySelectorAll(".thumbnails img").forEach(img => {
+        img.classList.remove("active");
+      });
+
+      thumbnail.classList.add("active");
+    }
+
+    function closeProductModal() {
+      document.getElementById("productModal").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function closeModalOutside(event) {
+      if (event.target.id === "productModal") {
+        closeProductModal();
+      }
+    }
+
+    // =========================================
+    // PANIER AVEC SAUVEGARDE SUR L'APPAREIL
+    // =========================================
+
+    let cart = {};
+
+    try {
+      cart = JSON.parse(localStorage.getItem("hidjabShopCart") || "{}");
+    } catch (error) {
+      cart = {};
+    }
+
+    function saveCart() {
+      localStorage.setItem("hidjabShopCart", JSON.stringify(cart));
+    }
+
+    function addToCart(id) {
+      const product = products.find(item => item.id === id);
+      if (!product) return;
+
+      cart[id] = (cart[id] || 0) + 1;
+
+      saveCart();
+      renderCart();
+      openCart();
+    }
+
+    function changeQuantity(id, change) {
+      if (!cart[id]) return;
+
+      cart[id] += change;
+
+      if (cart[id] <= 0) {
+        delete cart[id];
+      }
+
+      saveCart();
+      renderCart();
+    }
+
+    function removeFromCart(id) {
+      delete cart[id];
+      saveCart();
+      renderCart();
+    }
+
+    function getCartTotal() {
+      return products.reduce((total, product) => {
+        return total + product.price * (cart[product.id] || 0);
+      }, 0);
+    }
+
+    function getCartCount() {
+      return Object.values(cart).reduce((sum, quantity) => sum + quantity, 0);
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cartItems");
+      const entries = products.filter(product => cart[product.id] > 0);
+
+      document.getElementById("cartCount").textContent = getCartCount();
+      document.getElementById("cartTotal").textContent = formatPrice(getCartTotal());
+      document.getElementById("formTotal").textContent = formatPrice(getCartTotal());
+      document.getElementById("checkoutButton").disabled = entries.length === 0;
+
+      if (entries.length === 0) {
+        container.innerHTML = `
+          <p style="text-align:center;color:#777;padding:30px 10px;">
+            Votre panier est vide.<br>
+            Ajoutez vos articles préférés !
+          </p>
+        `;
+        return;
+      }
+
+      container.innerHTML = entries.map(product => `
+        <div class="cart-item">
+          <img src="${getPhoto(product, 1)}" alt="${product.name}">
+
+          <div class="cart-item-info">
+            <h4>${product.name}</h4>
+            <div class="cart-item-price">${formatPrice(product.price)}</div>
+
+            <div class="quantity">
+              <button onclick="changeQuantity('${product.id}', -1)">−</button>
+              <strong>${cart[product.id]}</strong>
+              <button onclick="changeQuantity('${product.id}', 1)">+</button>
+            </div>
+
+            <button
+              class="remove"
+              onclick="removeFromCart('${product.id}')"
+            >
+              Retirer du panier
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openCart() {
+      document.getElementById("cartPanel").classList.add("open");
+      document.getElementById("cartOverlay").classList.add("open");
+    }
+
+    function closeCart() {
+      document.getElementById("cartPanel").classList.remove("open");
+      document.getElementById("cartOverlay").classList.remove("open");
+    }
+
+    function goToCheckout() {
+      if (getCartCount() === 0) return;
+
+      closeCart();
+
+      document.getElementById("commande").scrollIntoView({
+        behavior: "smooth"
+      });
+    }
+
+    // =========================================
+    // ENVOI DE LA COMMANDE SUR WHATSAPP
+    // =========================================
+
+    document.getElementById("orderForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      if (getCartCount() === 0) {
+        alert("Votre panier est vide. Ajoutez d'abord un produit.");
+        return;
+      }
+
+      if (WHATSAPP_NUMBER === "221770000000") {
+        alert("Veuillez d'abord remplacer le numéro WhatsApp de démonstration dans le code.");
+        return;
+      }
+
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const city = document.getElementById("customerCity").value.trim();
+      const address = document.getElementById("customerAddress").value.trim();
+      const payment = document.getElementById("paymentMethod").value;
+      const note = document.getElementById("customerNote").value.trim();
+
+      if (!name || !phone || !city || !address || !payment) {
+        alert("Veuillez remplir tous les champs obligatoires.");
+        return;
+      }
+
+      let message = "🌸 *NOUVELLE COMMANDE - HIDJAB BUSINESS SHOP* 🌸\n\n";
+
+      message += "*INFORMATIONS CLIENT*\n";
+      message += "Nom : " + name + "\n";
+      message += "Téléphone : " + phone + "\n";
+      message += "Ville : " + city + "\n";
+      message += "Adresse : " + address + "\n\n";
+
+      message += "*ARTICLES COMMANDÉS*\n";
+
+      products.forEach(product => {
+        const quantity = cart[product.id] || 0;
+
+        if (quantity > 0) {
+          message += "• " + product.name + "\n";
+          message += "  Quantité : " + quantity + "\n";
+          message += "  Prix : " + formatPrice(product.price * quantity) + "\n";
+        }
+      });
+
+      message += "\n*TOTAL : " + formatPrice(getCartTotal()) + "*\n";
+      message += "Paiement : " + payment + "\n";
+
+      if (note) {
+        message += "\nInformations complémentaires : " + note + "\n";
+      }
+
+      message += "\nMerci de confirmer ma commande. 🌸";
+
+      const whatsappURL =
+        "https://wa.me/" +
+        WHATSAPP_NUMBER +
+        "?text=" +
+        encodeURIComponent(message);
+
+      window.open(whatsappURL, "_blank", "noopener,noreferrer");
+    });
+
+    // =========================================
+    // INITIALISATION
+    // =========================================
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    renderProducts();
+    renderCart();
+  </script>
+
+</body>
+</html>

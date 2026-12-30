@@ -82,23 +82,19 @@
       gap: 18px;
     }
 
-    .logo {
-      color: var(--pink-dark);
-      font-family: Georgia, serif;
-      font-size: 21px;
-      font-weight: bold;
-      line-height: 1.2;
-    }
+   .logo img {
+    width: 150px;
+    height: 90px;
+    object-fit: contain;
+    display: block;
+}
 
-    .logo small {
-      display: block;
-      color: var(--gold);
-      font-family: Arial, sans-serif;
-      font-size: 10px;
-      letter-spacing: 2px;
-      margin-top: 5px;
-      text-transform: uppercase;
+@media (max-width: 600px) {
+    .logo img {
+        width: 115px;
+        height: 70px;
     }
+}
 
     .nav-links {
       display: flex;
@@ -713,10 +709,10 @@
 
   <header>
     <nav class="navbar">
-      <a href="#accueil" class="logo">
-        HIDJAB BUSINESS SHOP
-        <small>L'élégance avec pudeur</small>
-      </a>
+      <a href="index.html" class="logo">
+    <img src="images/logo-hidjab.jpg"
+         alt="Logo Hidjab Business Shop">
+</a>
 
       <div class="nav-links" id="navLinks">
         <a href="#accueil">Accueil</a>
